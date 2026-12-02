@@ -1,7 +1,7 @@
 //package org.firstinspires.ftc.teamcode.commands;
 //
 //import com.pedropathing.follower.Follower;
-//import com.pedropathing.paths.curves.bezier;
+//import com.pedropathing.paths.curves.BezierCurve;
 //import com.pedropathing.math.Pose;
 //import com.pedropathing.paths.Path;
 //import com.pedropathing.paths.curves.bezier.BezierCurve;

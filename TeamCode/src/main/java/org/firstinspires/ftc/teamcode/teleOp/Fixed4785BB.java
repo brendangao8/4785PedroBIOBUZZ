@@ -13,10 +13,10 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 
 public class Fixed4785BB extends LinearOpMode {
 
-    public static double RPS = 30;
+    public static double RPS = 35;
 
-    public boolean lastAState = true;
-    public int aCount = 0;
+    public boolean lastL1State = false, lastYState = false;
+    public int l1Count = 0, yCount = 0;
 
     public boolean isIntaking = false, isShooting = false;
 
@@ -29,6 +29,7 @@ public class Fixed4785BB extends LinearOpMode {
 
         while (opModeIsActive()) {
 
+            /// EXAMPLE BOOLEAN
 //            boolean currentButtonState = gamepad#.button;
 //            if (currentButtonState && !lastButtonState) {
 //                if (buttonCount % 2 == 0) {
@@ -40,48 +41,56 @@ public class Fixed4785BB extends LinearOpMode {
 //            }
 //            lastButtonState = currentButtonState;
 
-            boolean currentButtonState = gamepad1.a;
-            if (currentButtonState && !lastAState) {
-                if (aCount % 2 == 0) {
-                    robot.balling.outtake(35);
-                } else if (aCount % 2 == 1) {
+            /// FLOWER INTAKING
+            boolean currentL1State = gamepad1.left_bumper;
+            if (currentL1State && !lastL1State) {
+                if (l1Count % 2 == 0) {
+                    robot.balling.flowerGround();
+                } else if (yCount % 2 == 1) {
+                    robot.balling.flowerLift();
+                }
+                l1Count++;
+            }
+            lastYState = currentL1State;
+
+            /// SHOOTING
+            boolean currentYButtonState = gamepad1.y;
+            if (currentYButtonState && !lastYState) {
+                if (yCount % 2 == 0) {
+                    robot.balling.outtake(RPS);
+                } else if (yCount % 2 == 1) {
                     robot.balling.outtake(0);
                 }
-                aCount++;
+                yCount++;
             }
-            lastAState = currentButtonState;
+            lastYState = currentYButtonState;
 
-            boolean openServo = false;
-            boolean lastRightTriggerState = false;
+            /// INTAKING & PROCEEDING
+            boolean lastAButtonState = false, openServo = false;
 
-            boolean currentRightTriggerState = gamepad1.right_trigger > 0.05;
+            boolean currentAButtonState = gamepad1.a;
 
-            if (currentRightTriggerState == !lastRightTriggerState) {
+            if (currentAButtonState == !lastAButtonState) {
                 openServo = !openServo;
             }
 
             if (openServo){
                 robot.balling.proceed();
-                sleep(200);
+                sleep(350);
                 robot.balling.intake();
-                isIntaking = true;
             }
-            if (gamepad1.right_bumper) {
+            if (gamepad1.right_trigger > 0.05) {
                 robot.balling.stop();
                 robot.balling.intake();
-                isIntaking = true;
             }
             if (gamepad1.left_trigger > 0.05) {
                 robot.balling.eject();
-                isIntaking = false;
                 robot.balling.stop();
             }
-            if (!gamepad1.right_bumper && !openServo && gamepad1.left_trigger < 0.05) {
+            if (gamepad1.right_trigger < 0.05 && gamepad1.left_trigger < 0.05 && !openServo) {
                 robot.balling.stopIntake();
-                isIntaking = false;
                 robot.balling.stop();
             }
-
 
             telemetry.addData("Target RPS: ", RPS);
             telemetry.addData("Current RPS: ", robot.balling.getRPS());

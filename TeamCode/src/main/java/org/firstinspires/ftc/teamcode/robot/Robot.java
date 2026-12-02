@@ -14,8 +14,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 @Configurable
 public class Robot {
-    public static double F = 0.0;
-    public static double P = 0.01;
+    public static double F = 15;
+    public static double P = 40;
     public static double I = 0.0;
     public static double D = 0.0;
     public class DriveTrain {
@@ -64,9 +64,9 @@ public class Robot {
     }
     public class Balling{
         public DcMotorEx intake1, shooter1, shooter2;
-        public Servo stopper, protector1, protector2, light;
+        public Servo stopper, flower, light;
         public final int TICKS = 28;
-        public double stopValue = 0, proceedValue = .4, protectValue = 0.0, collectValue = .50;
+        public double stopValue = 0.4, proceedValue = 0.0, liftValue = 0.8, groundValue = .5;
         public final double GREEN = .5, RED = .279;
 
         public void init(HardwareMap hardwareMap){
@@ -91,13 +91,12 @@ public class Robot {
             setColor(0);
 
             stopper = hardwareMap.get(Servo.class,"stopper");
-            stopper.setPosition(0.73);
+            stopper.setPosition(0.4);
 
-            protector1 = hardwareMap.get(Servo.class,"protector1");
-            protector1.setPosition(0.0);
-            protector1.setDirection(Servo.Direction.REVERSE);
-            protector2 = hardwareMap.get(Servo.class,"protector2");
-            protector2.setPosition(0.0);
+            flower = hardwareMap.get(Servo.class,"flower");
+            flower.setPosition(0.8);
+            // close 0.0 open 0.4
+            // floor .5 lift .8
 
         }
 
@@ -107,14 +106,12 @@ public class Robot {
         public void stop () { stopper.setPosition(stopValue); }
         public void proceed () { stopper.setPosition(proceedValue);  }
 
-        public void protect () {
-            protector1.setPosition(protectValue);
-            protector2.setPosition(protectValue);
+        public void flowerGround () {
+            flower.setPosition(groundValue);
         }
 
-        public void liftCollect () {
-            protector1.setPosition(collectValue);
-            protector2.setPosition(collectValue);
+        public void flowerLift () {
+            flower.setPosition(liftValue);
         }
 
         public void stopIntake () {
@@ -122,7 +119,7 @@ public class Robot {
         }
 
         public void intake () {
-            intake1.setPower(1);
+            intake1.setVelocity(TICKS * 75);
         }
 
         public void eject () {
