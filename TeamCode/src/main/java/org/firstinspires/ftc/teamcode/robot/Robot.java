@@ -94,7 +94,7 @@ public class Robot {
             stopper.setPosition(0.4);
 
             flower = hardwareMap.get(Servo.class,"flower");
-            flower.setPosition(0.8);
+            flower.setPosition(0.7);
             // close 0.0 open 0.4
             // floor .5 lift .8
 
